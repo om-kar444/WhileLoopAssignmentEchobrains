@@ -1,26 +1,30 @@
-public class pgm20 {
-    public static void main(String[] args) {
-//How many neon numbers are there betweeb 1 to 100000
-        int start = 1;
-        int num = 100000;
+public class pgm20{
+    //How many neon numbers are there between 1 to 100
+    public static void main(String[] args){
+        int count=0;
+        int start=1;
+        int end=100;
+        while(start<=end){
+            int num=start;
 
-        while (start < num) {
+            int square = num*num;
 
-            int square = start * start;
-            int temp = square;
-            int sum = 0;
-
-            while (square > 0) {
-                int digit = square % 10;
-                sum += digit;
-                square = square / 10;
+            int sum=0;
+            while(square>0){
+                int digit = square%10;
+                sum+=digit;
+                square/=10;
+            }
+            if(num==sum){
+                System.out.println(num+": This is a Neon Number");
+                count++;
+            }else{
+                System.out.println(num+": This is Not Neon Number");
             }
 
-            if (sum == start) {
-                System.out.println(start + " is a Neon number");
-            }
 
             start++;
         }
+        System.out.println("The number of the Neon Numbers is :"+count);
     }
 }

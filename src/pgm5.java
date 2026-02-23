@@ -1,24 +1,19 @@
-public class pgm5 {
-    public static void main(String[] args) {
-        //Find the sum of even numbers from n to 1 using the while loop
-        int n=10;
-
+import java.util.Scanner;
+//Find the sum of Even numbers from n to 1 using the while loop
+public class pgm5{
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the Number");
         int sum=0;
-
-        while(n>0){
-//            System.out.println(start);
-//            start++;
+        int n = sc.nextInt();
+        while(n>=0){
             if(n%2==0){
                 sum+=n;
-                System.out.println(n);
-                n--;
-
             }
-            else {
-                n--;
-            }
-
+            n--;
         }
-        System.out.println("The sum of all the even numbers frrom n to 1 using the while loop is  : "+sum);
+
+        System.out.println(sum);
+
     }
 }

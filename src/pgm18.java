@@ -1,29 +1,27 @@
-public class pgm18 {
-    public static void main(String[] args) {
+public class pgm18{
+    public static void main(String[] args){
+        //write a program to find wheather a number is Strong number or no
+        int num=145;
+        int sum=0;
+        int temp=num;
+        while(num>0){
+            int digit=num%10;
+            int fact=1;
+            int i=1;
 
-        int num = 145;
-        int num1 = num;
-        int sum = 0;
-
-        while (num > 0) {
-            int digit = num % 10;
-
-            int i = 1;
-            int fact = 1;
-
-            while (i <= digit) {
-                fact = fact * i;
+            while(digit>0){
+                fact=fact*i;
                 i++;
+                digit--;
             }
-
-            sum += fact;
-            num = num / 10;
+            sum+=fact;
+            num/=10;
         }
-
-        if (sum == num1) {
-            System.out.println("This is a Strong number");
-        } else {
-            System.out.println("This is not a Strong number");
+        System.out.println("the value of the sum is :"+sum);
+        if(temp==sum){
+            System.out.println("This is a Strong Number");
+        }else{
+            System.out.println("This is Not a Strong Number");
         }
     }
 }

@@ -1,7 +1,7 @@
 public class pgm8 {
     public static void main(String[] args) {
         //Find the products of a digits in a Given
-        //Find the product of even digitd
+        //Find the product of even digits
         //find the product of the odd digits
         int num=1233;
         int product=1;

@@ -1,46 +1,32 @@
-public class pgm22 {
-    public static void main(String[] args) {
+public class pgm22{
+    //Find the Total Amngstrong Number till 10000
+    public static void main(String[] args){
+        int start=1;
+        int end=10000;
+        int amstringCount=0;
+        while(start<=end){
 
-        int n = 10000;
-        int count2 = 0;
-        int start = 1;
-
-        while (start <= n) {
-
-            int temp1 = start;
-            int totalSum = 0;
-            int count = 0;
-
-            // Step 1: Count digits
-            while (temp1 != 0) {
+            int num=start;
+            int sum=0;
+            int count=0;
+            int temp=num;
+            int temp2=num;
+            while(num>0){
+                int digit=num%10;
                 count++;
-                temp1 /= 10;
+                num/=10;
             }
-
-            temp1 = start;
-
-            // Step 2: Calculate sum of digits^count
-            while (temp1 != 0) {
-                int last = temp1 % 10;
-
-                int pow = 1;
-                for (int i = 1; i <= count; i++) {
-                    pow = pow * last;
-                }
-
-                totalSum += pow;
-                temp1 /= 10;
+            while(temp>0){
+                int digit=temp%10;
+                sum+=(int)Math.pow(digit,count);//Return double
+                temp/=10;
             }
-
-            // Step 3: Compare
-            if (start == totalSum) {
-                System.out.println(start + " is an Armstrong number");
-                count2++;
+            if(sum==temp2 ){
+                amstringCount++;
             }
-
             start++;
         }
 
-        System.out.println("Total Armstrong numbers: " + count2);
+        System.out.println("The total Number of the Amstring Numbers is :"+amstringCount);
     }
 }
